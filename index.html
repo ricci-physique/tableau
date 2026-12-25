@@ -288,3 +288,124 @@
       <div class="badge">6G</div>
       <div>
         <h1>Physique - 6G</h1>
+        <p class="subtitle">Tableau collaboratif du cours</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="board">
+    <!-- Carte 1 : Propriétés des ondes -->
+    <article class="card">
+      <div class="thumb">
+        <iframe src="https://ricci-physique.github.io/TP1/" title="Miniature Propriétés des ondes" loading="lazy"></iframe>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="tag">TP / Simulation</span>
+        </div>
+        <h2>Propriétés des ondes</h2>
+        <p>Travaux pratiques interactifs sur les ondes.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://ricci-physique.github.io/TP1/" target="_blank" rel="noopener noreferrer">
+            Ouvrir la page
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <!-- Carte 2 : Résultats (protégée par code) -->
+    <article class="card">
+      <div class="thumb" id="resultsThumb">
+        <div class="thumb-locked" id="resultsLockedVisual">
+          <div class="lock-icon">🔒</div>
+          <strong>Accès réservé</strong>
+          <span>Code requis pour afficher l'aperçu</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-top">
+          <span class="tag locked" id="resultsBadge">Code requis</span>
+        </div>
+        <h2>Résultats</h2>
+        <p>Feuille de calcul Google Sheets protégée par code d'accès.</p>
+        <div class="actions" id="resultsActions">
+          <button class="btn btn-primary" type="button" onclick="openModal()">
+            Déverrouiller
+          </button>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <!-- Modale de saisie du code -->
+  <div class="modal-backdrop" id="codeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h3 id="modalTitle">Accès à « Résultats »</h3>
+      <p>Entrez le code professeur pour débloquer la page.</p>
+      <form onsubmit="verifyCode(event)">
+        <input type="password" id="codeInput" placeholder="Code d'accès" autocomplete="off" required />
+        <div class="error" id="codeError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" onclick="closeModal()">Annuler</button>
+          <button type="submit" class="btn btn-primary">Valider</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const RESULTS_CODE = "dacheletphysique";
+    const RESULTS_URL = "https://docs.google.com/spreadsheets/d/1SleP8joham92GnUs6ksNGQf261dUCpEr-AeomozksWs/edit?gid=0#gid=0";
+
+    const modal = document.getElementById("codeModal");
+    const input = document.getElementById("codeInput");
+    const errorEl = document.getElementById("codeError");
+
+    function openModal() {
+      errorEl.textContent = "";
+      input.value = "";
+      modal.classList.add("open");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    function unlockResults() {
+      const thumb = document.getElementById("resultsThumb");
+      thumb.innerHTML = `<iframe src="${RESULTS_URL}" title="Miniature Résultats" loading="lazy"></iframe>`;
+
+      const badge = document.getElementById("resultsBadge");
+      badge.textContent = "Déverrouillé";
+      badge.classList.remove("locked");
+
+      const actions = document.getElementById("resultsActions");
+      actions.innerHTML = `
+        <a class="btn btn-primary" href="${RESULTS_URL}" target="_blank" rel="noopener noreferrer">
+          Ouvrir Résultats
+        </a>
+      `;
+    }
+
+    function verifyCode(event) {
+      event.preventDefault();
+      if (input.value.trim() === RESULTS_CODE) {
+        sessionStorage.setItem("physique_6g_results_unlocked", "1");
+        closeModal();
+        unlockResults();
+      } else {
+        errorEl.textContent = "Code incorrect.";
+      }
+    }
+
+    if (sessionStorage.getItem("physique_6g_results_unlocked") === "1") {
+      unlockResults();
+    }
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+  </script>
+</body>
+</html>
