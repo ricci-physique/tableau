@@ -10,8 +10,12 @@
       --surface: #ffffff;
       --text: #1f2421;
       --muted: #5c6660;
-      --accent: #0f766e;
-      --accent-dark: #115e59;
+      --student: #1d4ed8;
+      --student-dark: #1e40af;
+      --student-bg: #dbeafe;
+      --teacher: #475569;
+      --teacher-dark: #334155;
+      --teacher-bg: #e2e8f0;
       --border: #e3dfd5;
       --shadow: 0 10px 25px rgba(15, 23, 42, 0.08);
       --radius: 16px;
@@ -23,8 +27,8 @@
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background:
-        radial-gradient(circle at 20% 10%, rgba(15, 118, 110, 0.08), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(217, 119, 6, 0.08), transparent 45%),
+        radial-gradient(circle at 20% 10%, rgba(29, 78, 216, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(71, 85, 105, 0.08), transparent 45%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
@@ -54,25 +58,19 @@
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: var(--accent);
+      background: #0f172a;
       color: #fff;
       display: grid;
       place-items: center;
       font-weight: 800;
       font-size: 1.05rem;
-      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.25);
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
     }
 
     h1 {
       margin: 0;
       font-size: 1.45rem;
       letter-spacing: -0.02em;
-    }
-
-    .subtitle {
-      margin: 2px 0 0;
-      font-size: 0.9rem;
-      color: var(--muted);
     }
 
     .board {
@@ -94,6 +92,14 @@
       transition: transform 0.18s ease, box-shadow 0.18s ease;
       display: flex;
       flex-direction: column;
+    }
+
+    .card.card-student {
+      border-top: 4px solid var(--student);
+    }
+
+    .card.card-teacher {
+      border-top: 4px solid var(--teacher);
     }
 
     .card:hover {
@@ -126,7 +132,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      background: linear-gradient(135deg, #1e293b, #0f766e);
+      background: linear-gradient(135deg, #334155, #64748b);
       color: #fff;
       text-align: center;
       padding: 16px;
@@ -136,11 +142,6 @@
       font-size: 2rem;
     }
 
-    .thumb-locked span {
-      font-size: 0.9rem;
-      opacity: 0.92;
-    }
-
     .card-body {
       padding: 18px 20px 20px;
       display: flex;
@@ -148,11 +149,11 @@
       gap: 10px;
     }
 
-    .card-top {
+    .tags {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px;
     }
 
     .tag {
@@ -162,25 +163,32 @@
       letter-spacing: 0.05em;
       padding: 4px 9px;
       border-radius: 999px;
-      background: #eef6f5;
-      color: var(--accent-dark);
+    }
+
+    .tag.audience-students {
+      background: var(--student-bg);
+      color: var(--student-dark);
+    }
+
+    .tag.audience-teacher {
+      background: var(--teacher-bg);
+      color: var(--teacher-dark);
     }
 
     .tag.locked {
-      background: #fef3c7;
-      color: #92400e;
+      background: #f1f5f9;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
+    .tag.unlocked {
+      background: #dcfce7;
+      color: #166534;
     }
 
     .card h2 {
       margin: 0;
       font-size: 1.18rem;
-    }
-
-    .card p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: var(--muted);
-      line-height: 1.45;
     }
 
     .actions {
@@ -205,13 +213,22 @@
       transition: background 0.15s ease;
     }
 
-    .btn-primary {
-      background: var(--accent);
+    .btn-student {
+      background: var(--student);
       color: #fff;
     }
 
-    .btn-primary:hover {
-      background: var(--accent-dark);
+    .btn-student:hover {
+      background: var(--student-dark);
+    }
+
+    .btn-teacher {
+      background: var(--teacher);
+      color: #fff;
+    }
+
+    .btn-teacher:hover {
+      background: var(--teacher-dark);
     }
 
     .btn-ghost {
@@ -243,20 +260,16 @@
       width: 100%;
       max-width: 400px;
       background: var(--surface);
+      border-top: 4px solid var(--teacher);
       border-radius: var(--radius);
       padding: 24px;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
     }
 
     .modal h3 {
-      margin: 0 0 8px;
+      margin: 0 0 12px;
       font-size: 1.2rem;
-    }
-
-    .modal p {
-      margin: 0 0 16px;
-      color: var(--muted);
-      font-size: 0.92rem;
+      color: var(--teacher-dark);
     }
 
     .modal input {
@@ -288,48 +301,45 @@
       <div class="badge">6G</div>
       <div>
         <h1>Physique - 6G</h1>
-        <p class="subtitle">Tableau collaboratif du cours</p>
       </div>
     </div>
   </header>
 
   <main class="board">
-    <!-- Carte 1 : Propriétés des ondes -->
-    <article class="card">
+    <!-- Carte 1 : Propriétés des ondes (Élève - Bleu) -->
+    <article class="card card-student">
       <div class="thumb">
         <iframe src="https://ricci-physique.github.io/TP1/" title="Miniature Propriétés des ondes" loading="lazy"></iframe>
       </div>
       <div class="card-body">
-        <div class="card-top">
-          <span class="tag">TP / Simulation</span>
+        <div class="tags">
+          <span class="tag audience-students">Élève</span>
         </div>
         <h2>Propriétés des ondes</h2>
-        <p>Travaux pratiques interactifs sur les ondes.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="https://ricci-physique.github.io/TP1/" target="_blank" rel="noopener noreferrer">
-            Ouvrir la page
+          <a class="btn btn-student" href="https://ricci-physique.github.io/TP1/" target="_blank" rel="noopener noreferrer">
+            Ouvrir
           </a>
         </div>
       </div>
     </article>
 
-    <!-- Carte 2 : Résultats (protégée par code) -->
-    <article class="card">
+    <!-- Carte 2 : Résultats (Professeur - Gris, protégée par code) -->
+    <article class="card card-teacher">
       <div class="thumb" id="resultsThumb">
         <div class="thumb-locked" id="resultsLockedVisual">
           <div class="lock-icon">🔒</div>
-          <strong>Accès réservé</strong>
-          <span>Code requis pour afficher l'aperçu</span>
+          <strong>Professeur</strong>
         </div>
       </div>
       <div class="card-body">
-        <div class="card-top">
+        <div class="tags">
+          <span class="tag audience-teacher">Professeur</span>
           <span class="tag locked" id="resultsBadge">Code requis</span>
         </div>
         <h2>Résultats</h2>
-        <p>Feuille de calcul Google Sheets protégée par code d'accès.</p>
         <div class="actions" id="resultsActions">
-          <button class="btn btn-primary" type="button" onclick="openModal()">
+          <button class="btn btn-teacher" type="button" onclick="openModal()">
             Déverrouiller
           </button>
         </div>
@@ -340,14 +350,13 @@
   <!-- Modale de saisie du code -->
   <div class="modal-backdrop" id="codeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
-      <h3 id="modalTitle">Accès à « Résultats »</h3>
-      <p>Entrez le code professeur pour débloquer la page.</p>
+      <h3 id="modalTitle">Professeur — Résultats</h3>
       <form onsubmit="verifyCode(event)">
         <input type="password" id="codeInput" placeholder="Code d'accès" autocomplete="off" required />
         <div class="error" id="codeError"></div>
         <div class="modal-actions">
           <button type="button" class="btn btn-ghost" onclick="closeModal()">Annuler</button>
-          <button type="submit" class="btn btn-primary">Valider</button>
+          <button type="submit" class="btn btn-teacher">Valider</button>
         </div>
       </form>
     </div>
@@ -379,11 +388,12 @@
       const badge = document.getElementById("resultsBadge");
       badge.textContent = "Déverrouillé";
       badge.classList.remove("locked");
+      badge.classList.add("unlocked");
 
       const actions = document.getElementById("resultsActions");
       actions.innerHTML = `
-        <a class="btn btn-primary" href="${RESULTS_URL}" target="_blank" rel="noopener noreferrer">
-          Ouvrir Résultats
+        <a class="btn btn-teacher" href="${RESULTS_URL}" target="_blank" rel="noopener noreferrer">
+          Ouvrir
         </a>
       `;
     }
